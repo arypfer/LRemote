@@ -1,0 +1,84 @@
+{
+  "name": "lremote",
+  "version": "1.0.1",
+  "description": "USB Game Controller for Adobe Lightroom Classic",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-python-win": "pyinstaller --noconfirm --onefile --console --name lremote-backend --distpath backend/dist --workpath backend/build backend/main.py",
+    "build-python-mac": "pyinstaller --noconfirm --onefile --console --name lremote-backend --distpath backend/dist --workpath backend/build backend/main.py",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "build": {
+    "appId": "com.lremote.app",
+    "productName": "LRemote",
+    "files": [
+      "**/*",
+      "!backend/build/**",
+      "!backend/*.py",
+      "!backend/__pycache__/**",
+      "!**/*.pyc",
+      "!.git/**",
+      "!.github/**"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist/",
+        "to": "bin",
+        "filter": ["lremote-backend*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["universal"]
+        },
+        {
+          "target": "zip",
+          "arch": ["universal"]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.photography"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "keywords": [
+    "lightroom",
+    "controller",
+    "electron",
+    "python"
+  ],
+  "author": "LRemote Team",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "28.1.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "auto-launch": "^5.0.6"
+  }
+}
